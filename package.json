@@ -1,0 +1,38 @@
+{
+  "name": "club-gear",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "dev:api": "wrangler dev --port 8787",
+    "build": "next build && node scripts/fix-export.mjs",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p worker",
+    "db:local": "wrangler d1 migrations apply DB --local",
+    "db:remote": "wrangler d1 migrations apply DB --remote",
+    "preview": "npm run build && npm run db:local && wrangler dev --port 8787",
+    "deploy": "npm run build && npm run db:remote && wrangler deploy"
+  },
+  "dependencies": {
+    "@radix-ui/react-separator": "^1.2.6",
+    "@radix-ui/react-slot": "^1.5.6",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.96.0",
+    "next": "^16.5.3",
+    "next-themes": "^0.4.6",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261225.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.177.0"
+  }
+}
